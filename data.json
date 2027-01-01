@@ -46,7 +46,9 @@
    "must": true,
    "store": "איקאה",
    "url": "https://www.ikea.com/il/he/p/metod-kitchen-white-veddinge-white-s79614911",
-   "owner": "ספק מטבח / אוהד"
+   "owner": "ספק מטבח / אוהד",
+   "low": 4390,
+   "high": 6620
   },
   {
    "id": "kitchen-top",
@@ -58,7 +60,9 @@
    "must": true,
    "store": "איקאה",
    "url": "",
-   "owner": "ספק מטבח"
+   "owner": "ספק מטבח",
+   "low": 1195,
+   "high": 1500
   },
   {
    "id": "kitchen-sink",
@@ -70,7 +74,9 @@
    "must": true,
    "store": "הערכה",
    "url": "",
-   "owner": "שרברב"
+   "owner": "שרברב",
+   "low": 450,
+   "high": 700
   },
   {
    "id": "kitchen-hob",
@@ -82,7 +88,9 @@
    "must": true,
    "store": "לאסטפרייס",
    "url": "https://www.lastprice.co.il/p/100063493/%D7%9B%D7%99%D7%A8%D7%99%D7%99%D7%9D-%D7%92%D7%96-%D7%96%D7%9B%D7%95%D7%9B%D7%99%D7%AA---4-%D7%9C%D7%94%D7%91%D7%95%D7%AA-Eco-Euro/Eco-Euro-ECS~604GBE",
-   "owner": "מתקין גז"
+   "owner": "מתקין גז",
+   "low": 375,
+   "high": 800
   },
   {
    "id": "kitchen-oven",
@@ -94,7 +102,9 @@
    "must": true,
    "store": "לאסטפרייס",
    "url": "https://www.lastprice.co.il/p/100015084/%D7%AA%D7%A0%D7%95%D7%A8-%D7%91%D7%A0%D7%95%D7%99-65-%D7%9C%D7%99%D7%98%D7%A8-Lenco/Lenco-LBIM65VBL",
-   "owner": "חשמלאי"
+   "owner": "חשמלאי",
+   "low": 799,
+   "high": 1400
   },
   {
    "id": "kitchen-hood",
@@ -106,7 +116,9 @@
    "must": true,
    "store": "לאסטפרייס",
    "url": "https://www.lastprice.co.il/p/100009447/%D7%A7%D7%95%D7%9C%D7%98-%D7%90%D7%93%D7%99%D7%9D-60-%D7%A1%27%D7%9E-Midea/Midea-MH60J82ET241B%C2%A0%D7%A9%D7%9E%D7%A0%D7%AA",
-   "owner": "מתקין"
+   "owner": "מתקין",
+   "low": 882,
+   "high": 1200
   },
   {
    "id": "kitchen-dw",
@@ -118,7 +130,9 @@
    "must": true,
    "store": "לאסטפרייס",
    "url": "https://www.lastprice.co.il/p/100067410/%D7%9E%D7%93%D7%99%D7%97-%D7%9B%D7%9C%D7%99%D7%9D-%D7%A8%D7%97%D7%91---60-%D7%A1%27%D7%9E-Aiwa/Aiwa-AI-DW8150-~-%D7%A9%D7%97%D7%95%D7%A8",
-   "owner": "שרברב"
+   "owner": "שרברב",
+   "low": 1649,
+   "high": 2300
   },
   {
    "id": "kitchen-fridge",
@@ -130,7 +144,9 @@
    "must": true,
    "store": "לאסטפרייס",
    "url": "https://www.lastprice.co.il/p/100070010/%D7%9E%D7%A7%D7%A8%D7%A8-%D7%9E%D7%A7%D7%A4%D7%99%D7%90-%D7%A2%D7%9C%D7%99%D7%95%D7%9F---580-%D7%9C%D7%99%D7%98%D7%A8PILOT/PILOT-PILR650-%D7%9C%D7%91%D7%9F",
-   "owner": "חנות"
+   "owner": "חנות",
+   "low": 2190,
+   "high": 3500
   },
   {
    "id": "kitchen-micro",
@@ -142,7 +158,9 @@
    "must": true,
    "store": "הערכה",
    "url": "",
-   "owner": "אוהד"
+   "owner": "אוהד",
+   "low": 300,
+   "high": 450
   },
   {
    "id": "kitchen-island",
@@ -154,7 +172,9 @@
    "must": false,
    "store": "הערכה",
    "url": "",
-   "owner": "ספק מטבח"
+   "owner": "ספק מטבח",
+   "low": 1800,
+   "high": 2800
   },
   {
    "id": "laundry-washer",
@@ -166,7 +186,9 @@
    "must": true,
    "store": "לאסטפרייס",
    "url": "https://www.lastprice.co.il/p/88517195/%D7%9E%D7%9B%D7%95%D7%A0%D7%AA-%D7%9B%D7%91%D7%99%D7%A1%D7%94-%D7%A4%D7%AA%D7%97-%D7%97%D7%96%D7%99%D7%AA-1400-%D7%A1%D7%9C%27%D7%93---12-%D7%A7%27%D7%92-Genesis/Genesis-GEW~W120",
-   "owner": "חנות"
+   "owner": "חנות",
+   "low": 1079,
+   "high": 2000
   },
   {
    "id": "laundry-dryer",
@@ -178,7 +200,9 @@
    "must": true,
    "store": "לאסטפרייס",
    "url": "https://www.lastprice.co.il/p/100069750/%D7%9E%D7%99%D7%99%D7%91%D7%A9-%D7%9B%D7%91%D7%99%D7%A1%D7%94---8-%D7%A7%27%D7%92-BEKO-Heat-Pump/Beko-BM3T482W",
-   "owner": "חנות"
+   "owner": "חנות",
+   "low": 2290,
+   "high": 2800
   },
   {
    "id": "living-sofa",
@@ -190,7 +214,9 @@
    "must": true,
    "store": "איקאה",
    "url": "https://www.ikea.com/il/he/p/glostad-3-seat-sofa-knisa-dark-grey-40573285/",
-   "owner": "אוהד"
+   "owner": "אוהד",
+   "low": 995,
+   "high": 2800
   },
   {
    "id": "living-coffee",
@@ -202,7 +228,9 @@
    "must": true,
    "store": "איקאה",
    "url": "https://www.ikea.com/il/he/p/lack-coffee-table-white-90449905",
-   "owner": "אוהד"
+   "owner": "אוהד",
+   "low": 125,
+   "high": 500
   },
   {
    "id": "living-rug",
@@ -214,7 +242,9 @@
    "must": true,
    "store": "איקאה",
    "url": "https://www.ikea.com/il/he/cat/rugs-10653/",
-   "owner": "אוהד"
+   "owner": "אוהד",
+   "low": 295,
+   "high": 700
   },
   {
    "id": "living-tv",
@@ -226,7 +256,9 @@
    "must": false,
    "store": "לאסטפרייס",
    "url": "https://www.lastprice.co.il/p/43836973/%D7%98%D7%9C%D7%95%D7%95%D7%99%D7%96%D7%99%D7%94-%D7%97%D7%9B%D7%9E%D7%94-55%27-QD-Mini-LED-4K-%EF%B8%8FCHiQ/CHiQ-55QN9J",
-   "owner": "אוהד"
+   "owner": "אוהד",
+   "low": 1499,
+   "high": 2200
   },
   {
    "id": "living-light",
@@ -238,7 +270,9 @@
    "must": true,
    "store": "איקאה",
    "url": "https://www.ikea.com/il/he/p/vindkast-pendant-lamp-white-20450520/",
-   "owner": "חשמלאי"
+   "owner": "חשמלאי",
+   "low": 195,
+   "high": 600
   },
   {
    "id": "living-tvbench",
@@ -250,7 +284,9 @@
    "must": false,
    "store": "הערכה",
    "url": "",
-   "owner": "אוהד"
+   "owner": "אוהד",
+   "low": 400,
+   "high": 700
   },
   {
    "id": "dining-set",
@@ -262,7 +298,9 @@
    "must": true,
    "store": "איקאה",
    "url": "https://www.ikea.com/il/he/p/sandsberg-table-and-4-chairs-black-black-black-s09608386",
-   "owner": "אוהד"
+   "owner": "אוהד",
+   "low": 521,
+   "high": 2000
   },
   {
    "id": "dining-light",
@@ -274,7 +312,9 @@
    "must": true,
    "store": "איקאה",
    "url": "https://www.ikea.com/il/he/p/narrkolv-pendant-lamp-rattan-00594341/",
-   "owner": "חשמלאי"
+   "owner": "חשמלאי",
+   "low": 275,
+   "high": 700
   },
   {
    "id": "parents-bed",
@@ -286,7 +326,9 @@
    "must": true,
    "store": "איקאה",
    "url": "https://www.ikea.com/il/he/p/malm-bed-frame-high-w-2-storage-boxes-white-luroey-s79175983/",
-   "owner": "אוהד"
+   "owner": "אוהד",
+   "low": 1495,
+   "high": 2500
   },
   {
    "id": "parents-mattress",
@@ -298,7 +340,9 @@
    "must": true,
    "store": "איקאה",
    "url": "https://www.ikea.com/il/he/cat/mattresses-bm002/",
-   "owner": "חנות"
+   "owner": "חנות",
+   "low": 2170,
+   "high": 3200
   },
   {
    "id": "parents-wardrobe",
@@ -310,7 +354,9 @@
    "must": true,
    "store": "איקאה",
    "url": "https://www.ikea.com/il/he/p/kleppstad-wardrobe-with-sliding-doors-white-90437238/",
-   "owner": "אוהד"
+   "owner": "אוהד",
+   "low": 945,
+   "high": 2200
   },
   {
    "id": "parents-nightstands",
@@ -322,7 +368,9 @@
    "must": true,
    "store": "איקאה",
    "url": "https://www.ikea.com/il/he/cat/coffee-tables-10716/",
-   "owner": "אוהד"
+   "owner": "אוהד",
+   "low": 130,
+   "high": 400
   },
   {
    "id": "kids-beds",
@@ -334,7 +382,9 @@
    "must": true,
    "store": "איקאה",
    "url": "https://www.ikea.com/il/he/p/slaekt-bed-frame-with-slatted-bed-base-white-s79227755",
-   "owner": "אוהד"
+   "owner": "אוהד",
+   "low": 645,
+   "high": 1200
   },
   {
    "id": "kids-mattresses",
@@ -346,7 +396,9 @@
    "must": true,
    "store": "איקאה",
    "url": "https://www.ikea.com/il/he/cat/mattresses-bm002/",
-   "owner": "חנות"
+   "owner": "חנות",
+   "low": 345,
+   "high": 600
   },
   {
    "id": "kids-wardrobes",
@@ -358,7 +410,9 @@
    "must": true,
    "store": "איקאה",
    "url": "https://www.ikea.com/il/he/cat/wardrobes-19053/",
-   "owner": "אוהד"
+   "owner": "אוהד",
+   "low": 845,
+   "high": 1600
   },
   {
    "id": "kids-desks",
@@ -370,7 +424,9 @@
    "must": false,
    "store": "איקאה",
    "url": "https://www.ikea.com/il/he/cat/desks-20649/",
-   "owner": "אוהד"
+   "owner": "אוהד",
+   "low": 195,
+   "high": 450
   },
   {
    "id": "kids-lights",
@@ -382,7 +438,9 @@
    "must": true,
    "store": "איקאה",
    "url": "https://www.ikea.com/il/he/cat/ceiling-lights-18750/",
-   "owner": "חשמלאי"
+   "owner": "חשמלאי",
+   "low": 39,
+   "high": 150
   },
   {
    "id": "bath-cabinet",
@@ -394,7 +452,9 @@
    "must": true,
    "store": "איקאה",
    "url": "https://www.ikea.com/il/he/p/enhet-wash-stand-with-doors-white-60623053/",
-   "owner": "שרברב"
+   "owner": "שרברב",
+   "low": 395,
+   "high": 900
   },
   {
    "id": "bath-mirror",
@@ -406,7 +466,9 @@
    "must": true,
    "store": "הערכה",
    "url": "",
-   "owner": "אוהד"
+   "owner": "אוהד",
+   "low": 250,
+   "high": 450
   },
   {
    "id": "bath-accessories",
@@ -418,7 +480,9 @@
    "must": true,
    "store": "הערכה",
    "url": "",
-   "owner": "אוהד"
+   "owner": "אוהד",
+   "low": 300,
+   "high": 400
   },
   {
    "id": "general-curtains",
@@ -430,7 +494,9 @@
    "must": true,
    "store": "איקאה",
    "url": "https://www.ikea.com/il/he/cat/curtains-10700/",
-   "owner": "אוהד"
+   "owner": "אוהד",
+   "low": 125,
+   "high": 250
   },
   {
    "id": "general-rods",
@@ -442,7 +508,9 @@
    "must": true,
    "store": "הערכה",
    "url": "",
-   "owner": "אוהד"
+   "owner": "אוהד",
+   "low": 400,
+   "high": 600
   },
   {
    "id": "general-ac",
@@ -454,7 +522,9 @@
    "must": true,
    "store": "בלאבלפרייס",
    "url": "https://blablaprice.com/il/air-conditioners-with-installation",
-   "owner": "מתקין מזגנים / קבלן"
+   "owner": "מתקין מזגנים / קבלן",
+   "low": 1450,
+   "high": 2000
   },
   {
    "id": "general-vacuum",
@@ -466,7 +536,9 @@
    "must": true,
    "store": "לאסטפרייס",
    "url": "https://www.lastprice.co.il/p/30674177/%D7%A9%D7%95%D7%90%D7%91-%D7%90%D7%91%D7%A7-%D7%90%D7%9C%D7%97%D7%95%D7%98%D7%99-%D7%A0%D7%98%D7%A2%D7%9F-%D7%9B%D7%95%D7%9C%D7%9C-%D7%9E%D7%95%D7%98-%D7%9E%D7%AA%D7%A7%D7%A4%D7%9C-Midea/Midea-MVS300PR~WHEU",
-   "owner": "אוהד"
+   "owner": "אוהד",
+   "low": 686,
+   "high": 1000
   },
   {
    "id": "general-iron",
@@ -478,7 +550,9 @@
    "must": true,
    "store": "הערכה",
    "url": "",
-   "owner": "אוהד"
+   "owner": "אוהד",
+   "low": 250,
+   "high": 400
   },
   {
    "id": "general-linen",
@@ -490,7 +564,9 @@
    "must": true,
    "store": "הערכה",
    "url": "",
-   "owner": "אוהד"
+   "owner": "אוהד",
+   "low": 1500,
+   "high": 2500
   },
   {
    "id": "general-kitchenware",
@@ -502,7 +578,9 @@
    "must": true,
    "store": "הערכה",
    "url": "",
-   "owner": "אוהד"
+   "owner": "אוהד",
+   "low": 1000,
+   "high": 2000
   },
   {
    "id": "general-cleaning",
@@ -514,7 +592,9 @@
    "must": true,
    "store": "הערכה",
    "url": "",
-   "owner": "אוהד"
+   "owner": "אוהד",
+   "low": 200,
+   "high": 300
   },
   {
    "id": "general-balcony",
@@ -526,7 +606,9 @@
    "must": false,
    "store": "הערכה",
    "url": "",
-   "owner": "אוהד"
+   "owner": "אוהד",
+   "low": 900,
+   "high": 1500
   }
  ]
 }

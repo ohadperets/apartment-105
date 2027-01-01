@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>דירה 105 · תוכנית הצטיידות</title>
-<meta name="description" content="רשימת הציוד לדירה 105: מה חובה, מה רשות, כמה זה עולה ומה כבר נסגר.">
+<meta name="description" content="רשימת הציוד לדירה 105: טווח מחירים לכל פריט, מה חובה, מי אחראי וסטטוס.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,19 +14,25 @@
   <header class="head">
     <p class="eyebrow">דירה 105 · חמישה חדרים · 122 מ״ר ומרפסת</p>
     <h1>תוכנית הצטיידות</h1>
-    <p class="lede">כל מה שצריך כדי לגור בדירה, עם המחיר הזול שמצאתי לכל פריט, מחיר ממוצע להשוואה ומי אחראי. מסמנים סטטוס והסכומים מתעדכנים.</p>
+    <p class="lede">טווח מחירים לכל פריט, מהזול שמצאתי ועד מחיר ממוצע בשוק. מסמנים סטטוס, פריטים שיש לכם כבר מסמנים כלא רלוונטי, והסכומים מתעדכנים.</p>
   </header>
 
   <section class="summary" aria-label="סיכום">
-    <div class="cards">
-      <div class="card"><span class="card-label">חובה</span><strong id="sum-must">—</strong></div>
-      <div class="card"><span class="card-label">כולל רשות</span><strong id="sum-all">—</strong></div>
-      <div class="card credit"><span class="card-label">זיכוי מטבח מהקבלן</span><strong id="sum-credit">—</strong></div>
-      <div class="card net"><span class="card-label">נטו לחובה, אחרי הזיכוי</span><strong id="sum-net">—</strong></div>
+    <div class="block">
+      <h2>מטבח מול הזיכוי</h2>
+      <div class="stat"><span>מטבח ומכשירים</span><strong id="s-kitchen" dir="ltr">—</strong></div>
+      <div class="stat credit"><span>זיכוי מהקבלן</span><strong id="s-credit" dir="ltr">—</strong></div>
+      <div class="stat net"><span>עודף במטבח</span><strong id="s-ksurplus" dir="ltr">—</strong></div>
     </div>
-    <div class="bar"><div class="bar-fill" id="bar"></div></div>
-    <p class="bar-note"><span id="count-left">—</span> פריטים פתוחים מתוך <span id="count-all">—</span> · נסגר <span id="sum-done">—</span> · נשאר <span id="sum-left">—</span></p>
+    <div class="block">
+      <h2>שאר הבית, על חשבונך</h2>
+      <div class="stat"><span>חובה</span><strong id="s-rest-must" dir="ltr">—</strong></div>
+      <div class="stat"><span>כולל רשות</span><strong id="s-rest-all" dir="ltr">—</strong></div>
+    </div>
   </section>
+
+  <div class="progress"><div class="progress-fill" id="bar"></div></div>
+  <p class="progress-note"><span id="c-open">—</span> פריטים פתוחים מתוך <span id="c-all">—</span> · נסגר <span id="c-done">—</span> · הוצא מהחשבון <span id="c-skip">—</span></p>
 
   <section class="controls" aria-label="סינון">
     <div class="chips" id="group-chips"></div>
@@ -40,14 +46,15 @@
         <option value="done">מה שנסגר</option>
       </select>
     </div>
+    <label class="show-skip"><input type="checkbox" id="showskip"> הצג גם פריטים שסימנתי כלא רלוונטי</label>
   </section>
 
   <section id="list" aria-live="polite"></section>
 
   <footer class="foot">
-    <p>המחירים נבדקו ב־1 בינואר 2027 באתרי איקאה, לאסטפרייס ובלאבלפרייס. פריט בלי קישור הוא הערכה לשוק, לא מחיר שבדקתי. המחירים והמלאי ישתנו עד המסירה.</p>
-    <p>הזיכוי של 61,714 ₪ הוא זיכוי המטבח מהקבלן, והוא מוצג כאן כקיזוז מהסכום הכולל. אם לוקחים מטבח מהקבלן ולא כסף, הזיכוי לא מקטין את שאר הקניות אלא רק את שורת המטבח.</p>
-    <p>הסטטוס נשמר בדפדפן הזה בלבד. כדי לשנות פריטים או מחירים לכולם, עורכים את <code>data.json</code> במאגר.</p>
+    <p>המחירים נבדקו ב־1 בינואר 2027 באתרי איקאה, לאסטפרייס ובלאבלפרייס. הקצה התחתון הוא הזול שמצאתי, הקצה העליון הוא מחיר שוק ממוצע. פריט בלי קישור הוא הערכה שלי, לא מחיר שבדקתי.</p>
+    <p>הזיכוי של 61,714 ₪ הוא זיכוי המטבח מהקבלן. הוא מקוזז רק מול שורת המטבח, ולא מקטין את שאר הבית.</p>
+    <p>הסטטוס נשמר בדפדפן הזה בלבד. שינוי קטלוג או מחיר לכולם נעשה בעריכת <code>data.json</code> במאגר.</p>
     <p class="foot-actions"><button id="reset" type="button" class="ghost">איפוס סימונים</button></p>
   </footer>
 

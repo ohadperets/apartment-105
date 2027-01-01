@@ -1,24 +1,15 @@
 (function () {
-  var STORE = 'apt105.v1';
-  var state = {
-    data: null,
-    status: {},
-    group: 'all',
-    filter: 'all',
-    q: ''
-  };
+  var STORE = 'apt105.v2';
+  var SKIP = 3;
+  var state = { data: null, status: {}, group: 'all', filter: 'all', q: '', showSkip: false };
 
   function loadStatus() {
-    try { state.status = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; }
-    catch (e) { state.status = {}; }
+    try { state.status = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { state.status = {}; }
   }
-  function saveStatus() {
-    try { localStorage.setItem(STORE, JSON.stringify(state.status)); } catch (e) {}
-  }
-  function st(id) { return state.status[id] || 0; }
-
-  function money(n) { return '₪' + Number(n).toLocaleString('he-IL'); }
-  function total(it) { return it.price * (it.qty || 1); }
+  function saveStatus() { try { localStorage.setItem(STORE, JSON.stringify(state.status)); } catch (e) {} }
+  function st(id) { var v = state.status[id]; return v == null ? 0 : v; }
+  function money(n) { return '₪' + Math.round(n).toLocaleString('he-IL'); }
+  function range(lo, hi) { return lo === hi ? money(lo) : money(lo) + '–' + Math.round(hi).toLocaleString('he-IL'); }
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -27,35 +18,37 @@
     return n;
   }
 
-  function totals() {
-    var must = 0, all = 0, done = 0;
-    state.data.items.forEach(function (it) {
-      var t = total(it);
-      all += t;
-      if (it.must) must += t;
-      if (st(it.id) === 2) done += t;
-    });
-    return { must: must, all: all, done: done, left: all - done };
+  function sum(items) {
+    var lo = 0, hi = 0;
+    items.forEach(function (it) { var q = it.qty || 1; lo += it.low * q; hi += it.high * q; });
+    return { lo: lo, hi: hi };
   }
+  function counted(items) { return items.filter(function (it) { return st(it.id) !== SKIP; }); }
 
   function paintSummary() {
-    var t = totals();
-    var credit = state.data.kitchenCredit || 0;
-    document.getElementById('sum-must').textContent = money(t.must);
-    document.getElementById('sum-all').textContent = money(t.all);
-    var creditEl = document.getElementById('sum-credit');
-    creditEl.dir = 'ltr';
-    creditEl.textContent = '−' + money(credit);
-    var net = t.must - credit;
-    document.getElementById('sum-net').textContent = net <= 0 ? 'עודף ' + money(-net) : money(net);
-    document.getElementById('sum-done').textContent = money(t.done);
-    document.getElementById('sum-left').textContent = money(t.left);
-    var pct = t.all ? Math.round((t.done / t.all) * 100) : 0;
-    document.getElementById('bar').style.width = pct + '%';
     var items = state.data.items;
-    var open = items.filter(function (it) { return st(it.id) !== 2; }).length;
-    document.getElementById('count-left').textContent = open;
-    document.getElementById('count-all').textContent = items.length;
+    var kitchen = counted(items.filter(function (it) { return it.group === 'kitchen'; }));
+    var restAll = counted(items.filter(function (it) { return it.group !== 'kitchen'; }));
+    var restMust = restAll.filter(function (it) { return it.must; });
+    var k = sum(kitchen), ra = sum(restAll), rm = sum(restMust);
+    var credit = state.data.kitchenCredit || 0;
+
+    document.getElementById('s-kitchen').textContent = range(k.lo, k.hi);
+    document.getElementById('s-credit').textContent = '−' + money(credit);
+    var sLo = credit - k.hi, sHi = credit - k.lo;
+    document.getElementById('s-ksurplus').textContent = range(Math.max(sLo, 0), Math.max(sHi, 0));
+    document.getElementById('s-rest-must').textContent = range(rm.lo, rm.hi);
+    document.getElementById('s-rest-all').textContent = range(ra.lo, ra.hi);
+
+    var done = items.filter(function (it) { return st(it.id) === 2; });
+    var open = items.filter(function (it) { return st(it.id) === 0 || st(it.id) === 1; });
+    var skipped = items.filter(function (it) { return st(it.id) === SKIP; });
+    document.getElementById('c-open').textContent = open.length;
+    document.getElementById('c-all').textContent = items.length;
+    document.getElementById('c-done').textContent = money(sum(done).lo);
+    document.getElementById('c-skip').textContent = skipped.length;
+    var pct = items.length ? Math.round((done.length / items.length) * 100) : 0;
+    document.getElementById('bar').style.width = pct + '%';
   }
 
   function buildChips() {
@@ -66,20 +59,17 @@
       var b = el('button', 'chip', g.label);
       b.type = 'button';
       b.setAttribute('aria-pressed', String(state.group === g.id));
-      b.addEventListener('click', function () {
-        state.group = g.id;
-        buildChips();
-        render();
-      });
+      b.addEventListener('click', function () { state.group = g.id; buildChips(); render(); });
       box.appendChild(b);
     });
   }
 
   function matches(it) {
     if (state.group !== 'all' && it.group !== state.group) return false;
+    if (!state.showSkip && st(it.id) === SKIP) return false;
     if (state.filter === 'must' && !it.must) return false;
     if (state.filter === 'optional' && it.must) return false;
-    if (state.filter === 'open' && st(it.id) === 2) return false;
+    if (state.filter === 'open' && st(it.id) !== 0 && st(it.id) !== 1) return false;
     if (state.filter === 'done' && st(it.id) !== 2) return false;
     if (state.q) {
       var hay = (it.title + ' ' + it.note + ' ' + it.store + ' ' + it.owner).toLowerCase();
@@ -88,59 +78,51 @@
     return true;
   }
 
-  function statusLabel(s) {
-    return s === 0 ? 'לא נסגר' : s === 1 ? 'הוזמן' : 'הגיע';
-  }
+  var LABELS = ['לא נסגר', 'הוזמן', 'הגיע', 'לא רלוונטי'];
 
-  function itemNode(it) {
+  function rowNode(it) {
     var s = st(it.id);
-    var row = el('article', 'item' + (s === 2 ? ' is-done' : ''));
+    var row = el('div', 'row' + (s === 2 ? ' is-done' : '') + (s === SKIP ? ' is-skip' : ''));
 
-    var btn = el('button', 'status', s === 2 ? '✓' : s === 1 ? '·' : '');
-    btn.type = 'button';
-    btn.dataset.s = String(s);
-    btn.setAttribute('aria-label', it.title + ' — ' + statusLabel(s) + '. לחיצה לקידום הסטטוס.');
-    btn.addEventListener('click', function () {
-      var cur = st(it.id);
-      var next = (cur + 1) % 3;
-      if (next === 0) delete state.status[it.id];
-      else state.status[it.id] = next;
-      saveStatus();
-      row.replaceWith(itemNode(it));
-      paintSummary();
-    });
-
-    var body = el('div', 'item-body');
-    var title = el('p', 'item-title');
+    var name = el('div', 'cell name');
+    var t = el('div', 'item-title');
     if (it.url) {
       var a = el('a', null, it.title);
-      a.href = it.url;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      title.appendChild(a);
-    } else {
-      title.textContent = it.title;
-    }
-    if (!it.must) {
-      var tag = el('span', 'tag opt', 'רשות');
-      title.appendChild(tag);
-    }
+      a.href = it.url; a.target = '_blank'; a.rel = 'noopener';
+      t.appendChild(a);
+    } else { t.textContent = it.title; }
+    if (!it.must) t.appendChild(el('span', 'tag opt', 'רשות'));
+    name.appendChild(t);
+    if (it.note) name.appendChild(el('p', 'note', it.note));
 
-    var meta = el('p', 'item-meta');
-    var bits = [];
-    bits.push('<b>' + money(total(it)) + '</b>');
-    if ((it.qty || 1) > 1) bits.push(it.qty + ' × ' + money(it.price));
-    bits.push(it.store);
-    bits.push('אחריות: ' + it.owner);
-    meta.innerHTML = bits.join(' · ');
+    var rng = el('div', 'cell range');
+    var bdi = document.createElement('bdi');
+    var q = it.qty || 1;
+    bdi.textContent = (q > 1 ? '×' + q + ' · ' : '') + range(it.low * q, it.high * q);
+    rng.appendChild(bdi);
 
-    var note = el('p', 'item-note', it.note);
+    var owner = el('div', 'cell owner', it.owner);
 
-    body.appendChild(title);
-    body.appendChild(meta);
-    if (it.note) body.appendChild(note);
-    row.appendChild(btn);
-    row.appendChild(body);
+    var stCell = el('div', 'cell status');
+    var sel = document.createElement('select');
+    sel.setAttribute('aria-label', 'סטטוס: ' + it.title);
+    LABELS.forEach(function (label, i) {
+      var o = document.createElement('option');
+      o.value = String(i); o.textContent = label;
+      if (i === s) o.selected = true;
+      sel.appendChild(o);
+    });
+    sel.addEventListener('change', function () {
+      var v = Number(sel.value);
+      if (v === 0) delete state.status[it.id]; else state.status[it.id] = v;
+      saveStatus();
+      row.className = 'row' + (v === 2 ? ' is-done' : '') + (v === SKIP ? ' is-skip' : '');
+      paintSummary();
+      if (!state.showSkip && v === SKIP) render();
+    });
+    stCell.appendChild(sel);
+
+    row.appendChild(name); row.appendChild(rng); row.appendChild(owner); row.appendChild(stCell);
     return row;
   }
 
@@ -148,50 +130,43 @@
     var list = document.getElementById('list');
     list.innerHTML = '';
     var visible = state.data.items.filter(matches);
-    if (!visible.length) {
-      list.appendChild(el('p', 'empty', 'אין פריטים שמתאימים לסינון.'));
-      return;
-    }
+    if (!visible.length) { list.appendChild(el('p', 'empty', 'אין פריטים שמתאימים לסינון.')); return; }
     state.data.groups.forEach(function (g) {
       var items = visible.filter(function (it) { return it.group === g.id; });
       if (!items.length) return;
       var sec = el('section', 'group');
       var head = el('div', 'group-head');
       head.appendChild(el('h2', null, g.label));
-      var sum = items.reduce(function (a, it) { return a + total(it); }, 0);
-      head.appendChild(el('span', null, items.length + ' פריטים · ' + money(sum)));
+      var s = sum(counted(items));
+      var sub = el('span', null, items.length + ' פריטים · ');
+      var sb = document.createElement('bdi');
+      sb.textContent = range(s.lo, s.hi);
+      sub.appendChild(sb);
+      head.appendChild(sub);
       sec.appendChild(head);
-      items.forEach(function (it) { sec.appendChild(itemNode(it)); });
+      var table = el('div', 'table');
+      var thead = el('div', 'thead');
+      ['פריט', 'טווח מחירים', 'אחריות', 'סטטוס'].forEach(function (label) {
+        thead.appendChild(el('div', 'cell', label));
+      });
+      table.appendChild(thead);
+      items.forEach(function (it) { table.appendChild(rowNode(it)); });
+      sec.appendChild(table);
       list.appendChild(sec);
     });
   }
 
-  document.getElementById('search').addEventListener('input', function (e) {
-    state.q = e.target.value.trim();
-    render();
-  });
-  document.getElementById('filter').addEventListener('change', function (e) {
-    state.filter = e.target.value;
-    render();
-  });
+  document.getElementById('search').addEventListener('input', function (e) { state.q = e.target.value.trim(); render(); });
+  document.getElementById('filter').addEventListener('change', function (e) { state.filter = e.target.value; render(); });
+  document.getElementById('showskip').addEventListener('change', function (e) { state.showSkip = e.target.checked; render(); });
   document.getElementById('reset').addEventListener('click', function () {
     if (!confirm('לאפס את כל הסימונים בדפדפן הזה?')) return;
-    state.status = {};
-    saveStatus();
-    render();
-    paintSummary();
+    state.status = {}; saveStatus(); render(); paintSummary();
   });
 
   loadStatus();
   fetch('data.json', { cache: 'no-store' })
     .then(function (r) { return r.json(); })
-    .then(function (data) {
-      state.data = data;
-      buildChips();
-      render();
-      paintSummary();
-    })
-    .catch(function () {
-      document.getElementById('list').innerHTML = '<p class="empty">לא הצלחתי לטעון את הנתונים.</p>';
-    });
+    .then(function (data) { state.data = data; buildChips(); render(); paintSummary(); })
+    .catch(function () { document.getElementById('list').innerHTML = '<p class="empty">לא הצלחתי לטעון את הנתונים.</p>'; });
 })();
