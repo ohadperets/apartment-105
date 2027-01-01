@@ -40,8 +40,14 @@
 
   function paintSummary() {
     var t = totals();
+    var credit = state.data.kitchenCredit || 0;
     document.getElementById('sum-must').textContent = money(t.must);
     document.getElementById('sum-all').textContent = money(t.all);
+    var creditEl = document.getElementById('sum-credit');
+    creditEl.dir = 'ltr';
+    creditEl.textContent = '−' + money(credit);
+    var net = t.must - credit;
+    document.getElementById('sum-net').textContent = net <= 0 ? 'עודף ' + money(-net) : money(net);
     document.getElementById('sum-done').textContent = money(t.done);
     document.getElementById('sum-left').textContent = money(t.left);
     var pct = t.all ? Math.round((t.done / t.all) * 100) : 0;
