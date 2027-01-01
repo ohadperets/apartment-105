@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>דירה 105 · תוכנית הצטיידות</title>
+<meta name="description" content="רשימת הציוד לדירה 105: מה חובה, מה רשות, כמה זה עולה ומה כבר נסגר.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap">
+
+  <header class="head">
+    <p class="eyebrow">דירה 105 · חמישה חדרים · 122 מ״ר ומרפסת</p>
+    <h1>תוכנית הצטיידות</h1>
+    <p class="lede">כל מה שצריך כדי לגור בדירה, עם המחיר הזול שמצאתי לכל פריט, מחיר ממוצע להשוואה ומי אחראי. מסמנים סטטוס והסכומים מתעדכנים.</p>
+  </header>
+
+  <section class="summary" aria-label="סיכום">
+    <div class="cards">
+      <div class="card"><span class="card-label">חובה</span><strong id="sum-must">—</strong></div>
+      <div class="card"><span class="card-label">כולל רשות</span><strong id="sum-all">—</strong></div>
+      <div class="card"><span class="card-label">נסגר</span><strong id="sum-done">—</strong></div>
+      <div class="card"><span class="card-label">נשאר</span><strong id="sum-left">—</strong></div>
+    </div>
+    <div class="bar"><div class="bar-fill" id="bar"></div></div>
+    <p class="bar-note"><span id="count-left">—</span> פריטים פתוחים מתוך <span id="count-all">—</span> · זיכוי מטבח בטיוטה: ₪61,714</p>
+  </section>
+
+  <section class="controls" aria-label="סינון">
+    <div class="chips" id="group-chips"></div>
+    <div class="row-controls">
+      <input id="search" type="search" placeholder="חיפוש פריט" aria-label="חיפוש פריט">
+      <select id="filter" aria-label="סינון">
+        <option value="all">הכול</option>
+        <option value="must">חובה בלבד</option>
+        <option value="optional">רשות בלבד</option>
+        <option value="open">עוד לא נסגר</option>
+        <option value="done">מה שנסגר</option>
+      </select>
+    </div>
+  </section>
+
+  <section id="list" aria-live="polite"></section>
+
+  <footer class="foot">
+    <p>המחירים נבדקו ב־1 בינואר 2027 באתרי איקאה, לאסטפרייס ובלאבלפרייס. פריט בלי קישור הוא הערכה לשוק, לא מחיר שבדקתי. המחירים והמלאי ישתנו עד המסירה.</p>
+    <p>הסטטוס נשמר בדפדפן הזה בלבד. כדי לשנות פריטים או מחירים לכולם, עורכים את <code>data.json</code> במאגר.</p>
+    <p class="foot-actions"><button id="reset" type="button" class="ghost">איפוס סימונים</button></p>
+  </footer>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>
